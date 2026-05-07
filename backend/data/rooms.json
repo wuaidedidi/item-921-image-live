@@ -1,0 +1,66 @@
+{
+    "rooms": [
+        {
+            "id": "283681dd-f01a-4214-baff-e490ef643731",
+            "title": "232",
+            "description": "",
+            "cover": "",
+            "ownerId": "550e8400-e29b-41d4-a716-446655440001",
+            "ownerName": "系统管理员",
+            "status": "active",
+            "images": [],
+            "createdAt": "2026-01-27 09:05:11",
+            "updatedAt": "2026-02-09 11:06:24"
+        },
+        {
+            "id": "4bbe7e09-2b0a-4916-a58c-306045d2eedf",
+            "title": "sss",
+            "description": "",
+            "cover": "",
+            "ownerId": "550e8400-e29b-41d4-a716-446655440001",
+            "ownerName": "系统管理员",
+            "status": "active",
+            "images": [
+                {
+                    "id": "48bb8c4c-883e-455b-8502-392fd9dd66e3",
+                    "filename": "4bbe7e09-2b0a-4916-a58c-306045d2eedf_3da48ce4-fce8-4dca-b8be-19052db31b5d.jpg",
+                    "originalName": "maomi.jpg",
+                    "size": 96822,
+                    "mimeType": "image\/jpeg",
+                    "uploadedAt": "2026-02-09 10:30:07"
+                },
+                {
+                    "id": "e0b396df-fda6-447b-b067-ca7d1199506a",
+                    "filename": "4bbe7e09-2b0a-4916-a58c-306045d2eedf_42d25ba6-23cd-4d86-bdce-53a931450530.png",
+                    "originalName": "zYsf1FR5pHQc80577b1cd42c89511aa96291c13008a9.png",
+                    "size": 1306355,
+                    "mimeType": "image\/png",
+                    "uploadedAt": "2026-02-14 03:39:38"
+                }
+            ],
+            "createdAt": "2026-02-09 10:30:02",
+            "updatedAt": "2026-02-14 03:39:38"
+        },
+        {
+            "id": "6b6a0433-7328-4082-b4c4-d80ff2b1d41a",
+            "title": "测试直播间",
+            "description": "",
+            "cover": "",
+            "ownerId": "550e8400-e29b-41d4-a716-446655440001",
+            "ownerName": "系统管理员",
+            "status": "active",
+            "images": [
+                {
+                    "id": "00853a7a-462b-42ed-90b4-5f7b2d63f511",
+                    "filename": "6b6a0433-7328-4082-b4c4-d80ff2b1d41a_7b04608d-5460-4301-9266-fcb566c08f8e.jpg",
+                    "originalName": "wallhaven-k7x1o7.jpg",
+                    "size": 1292612,
+                    "mimeType": "image\/jpeg",
+                    "uploadedAt": "2026-02-09 11:06:12"
+                }
+            ],
+            "createdAt": "2026-02-09 10:33:11",
+            "updatedAt": "2026-02-09 11:06:32"
+        }
+    ]
+}

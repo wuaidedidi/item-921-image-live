@@ -1,0 +1,44 @@
+{
+    "users": [
+        {
+            "id": "550e8400-e29b-41d4-a716-446655440001",
+            "username": "admin",
+            "password": "$2y$10$mAQ150tfXtznfDZ\/uOsoQufM10QGcAQVHSGBo\/DBbx65RjwsxjpWy",
+            "role": "admin",
+            "nickname": "系统管理员",
+            "avatar": "",
+            "createdAt": "2026-01-01 00:00:00",
+            "updatedAt": "2026-01-27 08:21:40"
+        },
+        {
+            "id": "550e8400-e29b-41d4-a716-446655440002",
+            "username": "broadcaster1",
+            "password": "$2y$10$ISk7\/sPDa5yd2v4kHBEb9.r03ktFRY2Do5KOrlsFQfWdthSioiNNW",
+            "role": "broadcaster",
+            "nickname": "主播小王",
+            "avatar": "",
+            "createdAt": "2026-01-01 00:00:00",
+            "updatedAt": "2026-01-27 07:36:48"
+        },
+        {
+            "id": "550e8400-e29b-41d4-a716-446655440003",
+            "username": "user1",
+            "password": "$2y$10$MioxuuNvAuVnQAcAU\/WIJOpt7JqmS74x02boGm619HapWpE9OZzYq",
+            "role": "user",
+            "nickname": "普通用户",
+            "avatar": "",
+            "createdAt": "2026-01-01 00:00:00",
+            "updatedAt": "2026-01-27 07:36:48"
+        },
+        {
+            "id": "c07e65cd-c81b-4690-8e81-4836e02f2042",
+            "username": "admin1",
+            "password": "$2y$10$ndZmLqjPXmomwYyZDMr9HeeQFRO4a4oG0apqpk\/qDUO0bFRxWbDwa",
+            "role": "user",
+            "nickname": "admin",
+            "avatar": "",
+            "createdAt": "2026-01-27 09:09:57",
+            "updatedAt": "2026-02-09 10:30:52"
+        }
+    ]
+}

@@ -1,0 +1,355 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="图片直播平台 - 实时分享精彩瞬间">
+    <title>图片直播平台</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="/css/style.css?v=1.1">
+</head>
+<body>
+    <!-- 加载动画 -->
+    <div class="loading-overlay" id="loading-overlay">
+        <div class="loading-spinner"></div>
+    </div>
+
+    <!-- 应用容器 -->
+    <div id="app"></div>
+
+    <!-- Toast容器 -->
+    <div id="toast-container"></div>
+
+    <!-- Modal容器 -->
+    <div id="modal-container"></div>
+
+    <!-- ========== 页面模板 ========== -->
+
+    <!-- 登录页模板 -->
+    <template id="login-template">
+        <div class="login-page">
+            <div class="login-bg"></div>
+            <div class="login-container glass-card">
+                <div class="login-header">
+                    <span class="logo-icon">📷</span>
+                    <h1>图片直播平台</h1>
+                    <p>实时分享精彩瞬间</p>
+                </div>
+                <form id="login-form">
+                    <div class="form-group">
+                        <label>用户名</label>
+                        <div class="input-wrapper">
+                            <span class="input-icon">👤</span>
+                            <input type="text" name="username" placeholder="请输入用户名" required autocomplete="username">
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label>密码</label>
+                        <div class="input-wrapper">
+                            <span class="input-icon">🔒</span>
+                            <input type="password" name="password" placeholder="请输入密码" required autocomplete="current-password">
+                        </div>
+                    </div>
+                    <button type="submit" class="btn btn-primary btn-block">
+                        <span class="btn-text">登 录</span>
+                        <span class="btn-loading" style="display:none;">登录中...</span>
+                    </button>
+                </form>
+
+            </div>
+        </div>
+    </template>
+
+    <!-- 主布局模板 -->
+    <template id="main-layout-template">
+        <div class="main-layout">
+            <nav class="navbar">
+                <div class="navbar-content">
+                    <div class="navbar-brand">
+                        <span class="brand-icon">📷</span>
+                        <span class="brand-text">图片直播</span>
+                    </div>
+                    <div class="navbar-search">
+                        <input type="text" class="search-input" id="search-input" placeholder="搜索直播间...">
+                    </div>
+                    <div class="navbar-actions">
+                        <button class="btn btn-create" id="create-room-btn" title="创建直播间" style="display:none;">+</button>
+                        <div class="user-menu" id="user-menu">
+                            <button class="user-avatar-btn" id="user-avatar-btn">
+                                <span class="avatar">👤</span>
+                                <span class="username" id="nav-username">用户</span>
+                                <span class="dropdown-arrow">▲</span>
+                            </button>
+                            <div class="dropdown-menu">
+                                <a href="#/my-rooms" class="dropdown-item" id="my-rooms-link" style="display:none;">
+                                    <span>🏠</span> 我的直播间
+                                </a>
+                                <a href="#/dashboard" class="dropdown-item" id="dashboard-link" style="display:none;">
+                                    <span>⚙️</span> 管理后台
+                                </a>
+                                <div class="dropdown-divider"></div>
+                                <button class="dropdown-item" id="logout-btn">
+                                    <span>🚪</span> 退出登录
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </nav>
+            <main class="main-content" id="main-content"></main>
+            <footer class="footer">
+                <p>© 2026 图片直播平台 · 实时分享精彩瞬间</p>
+            </footer>
+        </div>
+    </template>
+
+    <!-- 首页模板 -->
+    <template id="home-template">
+        <section class="hero-section">
+            <div class="hero-content">
+                <h1>🎉 发现精彩直播</h1>
+                <p>浏览最新的图片直播间，实时感受精彩瞬间</p>
+            </div>
+        </section>
+        <section class="rooms-section">
+            <div class="section-header">
+                <h2>直播间列表</h2>
+                <div class="filter-tabs">
+                    <button class="filter-tab active" data-status="all">全部</button>
+                    <button class="filter-tab" data-status="active">进行中</button>
+                    <button class="filter-tab" data-status="inactive">已结束</button>
+                </div>
+            </div>
+            <div class="rooms-grid" id="rooms-grid"></div>
+        </section>
+    </template>
+
+    <!-- 直播间详情模板 -->
+    <template id="room-detail-template">
+        <div class="room-detail-page">
+            <div class="room-header">
+                <div class="room-info">
+                    <a href="#/" class="back-btn">← 返回列表</a>
+                    <h1 class="room-title" id="room-title">直播间标题</h1>
+                    <div class="room-meta">
+                        <span><span>👤</span> <span id="room-owner">主播</span></span>
+                        <span><span>🖼️</span> <span id="image-count">0</span> 张图片</span>
+                        <span class="room-status" id="room-status">进行中</span>
+                    </div>
+                    <p class="room-description" id="room-description">直播间描述</p>
+                </div>
+                <div class="room-actions" id="room-actions" style="display:none;">
+                    <button class="btn btn-primary" id="upload-btn">
+                        <span>📤</span> 上传图片
+                    </button>
+                    <button class="btn btn-outline" id="edit-room-btn">
+                        <span>✏️</span> 编辑
+                    </button>
+                    <button class="btn btn-danger" id="delete-room-btn">
+                        <span>🗑️</span> 删除
+                    </button>
+                </div>
+            </div>
+            <div class="images-section">
+                <div class="images-grid" id="images-grid"></div>
+                <div class="empty-state" id="empty-images" style="display:none;">
+                    <div class="empty-icon">🖼️</div>
+                    <p>暂无图片</p>
+                    <p class="empty-hint">上传第一张图片开始直播吧</p>
+                </div>
+            </div>
+        </div>
+    </template>
+
+    <!-- 我的直播间模板 -->
+    <template id="my-rooms-template">
+        <div class="my-rooms-page">
+            <div class="page-header">
+                <h1>我的直播间</h1>
+                <button class="btn btn-primary" id="create-my-room-btn">
+                    <span>+</span> 创建直播间
+                </button>
+            </div>
+            <div class="rooms-grid" id="my-rooms-grid"></div>
+            <div class="empty-state" id="empty-my-rooms" style="display:none;">
+                <div class="empty-icon">🏠</div>
+                <p>您还没有创建直播间</p>
+                <button class="btn btn-primary" id="create-first-room-btn">创建第一个直播间</button>
+            </div>
+        </div>
+    </template>
+
+    <!-- Dashboard布局模板 -->
+    <template id="dashboard-layout-template">
+        <div class="dashboard-layout">
+            <aside class="sidebar">
+                <div class="sidebar-header">
+                    <span class="sidebar-logo">📷</span>
+                    <span class="sidebar-title">管理后台</span>
+                </div>
+                <nav class="sidebar-nav">
+                    <a href="#/dashboard" class="nav-item active" data-page="overview">
+                        <span class="nav-icon">📊</span>
+                        <span class="nav-text">数据概览</span>
+                    </a>
+                    <a href="#/dashboard/users" class="nav-item" data-page="users">
+                        <span class="nav-icon">👥</span>
+                        <span class="nav-text">用户管理</span>
+                    </a>
+                    <a href="#/dashboard/rooms" class="nav-item" data-page="rooms">
+                        <span class="nav-icon">🏠</span>
+                        <span class="nav-text">直播间管理</span>
+                    </a>
+                </nav>
+                <div class="sidebar-footer">
+                    <a href="#/" class="nav-item">
+                        <span class="nav-icon">🏠</span>
+                        <span class="nav-text">返回首页</span>
+                    </a>
+                    <button class="nav-item" id="sidebar-logout-btn">
+                        <span class="nav-icon">🚪</span>
+                        <span class="nav-text">退出登录</span>
+                    </button>
+                </div>
+            </aside>
+            <main class="dashboard-main">
+                <header class="dashboard-header">
+                    <h1 id="dashboard-page-title">数据概览</h1>
+                </header>
+                <div class="dashboard-content" id="dashboard-content"></div>
+            </main>
+        </div>
+    </template>
+
+    <!-- Dashboard概览模板 -->
+    <template id="dashboard-overview-template">
+        <div class="stats-grid">
+            <div class="stat-card">
+                <div class="stat-icon" style="background: var(--gradient-blue);">👥</div>
+                <div class="stat-info">
+                    <div class="stat-value" id="stat-users">0</div>
+                    <div class="stat-label">总用户数</div>
+                </div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-icon" style="background: var(--gradient-purple);">🎭</div>
+                <div class="stat-info">
+                    <div class="stat-value" id="stat-admin">0</div>
+                    <div class="stat-label">管理员</div>
+                </div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-icon" style="background: var(--gradient-green);">🎙️</div>
+                <div class="stat-info">
+                    <div class="stat-value" id="stat-broadcaster">0</div>
+                    <div class="stat-label">主播</div>
+                </div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-icon" style="background: var(--gradient-orange);">👤</div>
+                <div class="stat-info">
+                    <div class="stat-value" id="stat-user">0</div>
+                    <div class="stat-label">普通用户</div>
+                </div>
+            </div>
+        </div>
+        <div class="stats-grid" style="margin-top: var(--spacing-lg);">
+            <div class="stat-card">
+                <div class="stat-icon" style="background: var(--gradient-primary);">🏠</div>
+                <div class="stat-info">
+                    <div class="stat-value" id="stat-rooms">0</div>
+                    <div class="stat-label">直播间数</div>
+                </div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-icon" style="background: var(--gradient-blue);">🖼️</div>
+                <div class="stat-info">
+                    <div class="stat-value" id="stat-images">0</div>
+                    <div class="stat-label">图片总数</div>
+                </div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-icon" style="background: var(--gradient-green);">🟢</div>
+                <div class="stat-info">
+                    <div class="stat-value" id="stat-active">0</div>
+                    <div class="stat-label">进行中</div>
+                </div>
+            </div>
+        </div>
+    </template>
+
+    <!-- Dashboard用户管理模板 -->
+    <template id="dashboard-users-template">
+        <div class="table-toolbar">
+            <div class="toolbar-left">
+                <select class="form-select" id="role-filter">
+                    <option value="">全部角色</option>
+                    <option value="admin">管理员</option>
+                    <option value="broadcaster">主播</option>
+                    <option value="user">普通用户</option>
+                </select>
+            </div>
+            <div class="toolbar-right">
+                <button class="btn btn-primary" id="add-user-btn">
+                    <span>+</span> 添加用户
+                </button>
+            </div>
+        </div>
+        <div class="table-container">
+            <table class="data-table">
+                <thead>
+                    <tr>
+                        <th>用户名</th>
+                        <th>昵称</th>
+                        <th>角色</th>
+                        <th>创建时间</th>
+                        <th>操作</th>
+                    </tr>
+                </thead>
+                <tbody id="users-table-body"></tbody>
+            </table>
+        </div>
+        <div class="pagination" id="users-pagination"></div>
+    </template>
+
+    <!-- Dashboard直播间管理模板 -->
+    <template id="dashboard-rooms-template">
+        <div class="table-toolbar">
+            <div class="toolbar-left">
+                <select class="form-select" id="status-filter">
+                    <option value="">全部状态</option>
+                    <option value="active">进行中</option>
+                    <option value="inactive">已结束</option>
+                </select>
+            </div>
+            <div class="toolbar-right">
+                <button class="btn btn-primary" id="add-room-btn">
+                    <span>+</span> 创建直播间
+                </button>
+            </div>
+        </div>
+        <div class="table-container">
+            <table class="data-table">
+                <thead>
+                    <tr>
+                        <th>标题</th>
+                        <th>所有者</th>
+                        <th>图片数</th>
+                        <th>状态</th>
+                        <th>创建时间</th>
+                        <th>操作</th>
+                    </tr>
+                </thead>
+                <tbody id="rooms-table-body"></tbody>
+            </table>
+        </div>
+        <div class="pagination" id="rooms-pagination"></div>
+    </template>
+
+    <!-- JavaScript -->
+    <script src="/js/api.js"></script>
+    <script src="/js/components.js"></script>
+    <script src="/js/app.js"></script>
+</body>
+</html>
